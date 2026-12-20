@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillCheck | Resume keyword checker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand"><span class="logo">✓</span>SkillCheck</div>
+      <small>Offline · No uploads</small>
+    </nav>
+  </header>
+  <main>
+    <h1>Resume keyword checker</h1>
+    <p id="intro">Compare your resume with a job description. See the exact line where each skill appears.</p>
+    <div class="inputs">
+      <div class="grid">
+        <label><span class="number">01</span>Your resume
+          <textarea id="resume" spellcheck="false" placeholder="Paste your skills, experience and projects here…"></textarea>
+        </label>
+        <label><span class="number">02</span>Job description
+          <textarea id="job" spellcheck="false" placeholder="Paste the internship requirements here…"></textarea>
+        </label>
+      </div>
+      <div class="row">
+        <div>
+          <button id="sample">Try example</button>
+          <button id="clear">Clear</button>
+        </div>
+        <button id="check">Check skills →</button>
+      </div>
+      <p id="error" role="alert"></p>
+    </div>
+
+    <section id="results" hidden aria-live="polite">
+      <div class="row"><h2>Keyword coverage</h2><strong id="score"></strong></div>
+      <progress id="bar" max="100" aria-label="Keyword coverage"></progress>
+      <p id="count"></p>
+      <h2>Not mentioned in your resume</h2>
+      <div id="missing"></div>
+      <p>Only add a skill if you can support it with real experience or a project.</p>
+      <h2>Matches and first supporting line</h2>
+      <ul id="evidence"></ul>
+      <p>Keyword coverage measures text overlap. It cannot verify proficiency or predict hiring decisions.</p>
+      <button id="print">Print / Save PDF</button>
+    </section>
+    <details>
+      <summary>How does it work? See supported skills</summary>
+      <p>Each recognized job skill counts once. The percentage is the number of matching skills divided by the number of recognized job skills, multiplied by 100. All keywords have equal weight, including optional skills. The checker ignores capitalization and does not interpret context or negative statements.</p>
+      <p id="dictionary"></p>
+      <p>All processing happens in your browser. This page sends no requests and saves no text. Use Clear after finishing on a shared computer.</p>
+    </details>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
